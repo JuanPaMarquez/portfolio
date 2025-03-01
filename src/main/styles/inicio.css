@@ -196,6 +196,10 @@ main {
 .img-info {
   position: relative;
   height: 300px;
+
+  & img {
+    object-fit: cover;
+  }
 }
 
 .barra-botones {

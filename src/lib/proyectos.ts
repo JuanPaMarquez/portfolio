@@ -9,6 +9,19 @@ interface Proyecto {
 
 export const proyectos: Array<Proyecto> = [
   {
+    titulo: "Libro-Click",
+    img: "./images-projects/libro-click.webp",
+    link: "https://libro-click-frontend.vercel.app/",
+    info: [
+      tech.nextjs,
+      tech.ts,
+      tech.tailwindcss,
+      tech.nodeJS,
+      tech.sqlite
+    ],
+    github: "https://github.com/JuanPaMarquez/libro-click-frontend/"
+  },
+  {
     titulo: "Modelo de Prediccion Academica",
     img: "./images-projects/mpa.webp",
     link: "https://juanpamarquez.github.io/mpa-proyect/",

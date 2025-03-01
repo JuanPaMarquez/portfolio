@@ -13,7 +13,7 @@ function Projects() {
           {
             tecnologias.map((icon, index) => {
               return (
-                <Tecnologia index={index} filterProjects={filterProjects} element={icon[1]}>
+                <Tecnologia key={index} filterProjects={filterProjects} element={icon[1]}>
                   {icon[1]}
                 </Tecnologia>
               )
