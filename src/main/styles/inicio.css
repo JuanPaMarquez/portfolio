@@ -460,6 +460,117 @@ h2 {
   }
 }
 
+/* ---------- Experiencia ---------- */
+#experience {
+  background: var(--blanco);
+
+  & h2 {
+    font-size: clamp(36px, 7.2vw, 104px);
+  }
+
+  & h3 {
+    font: 850 clamp(21px, 1.9vw, 27px) / 1.08 var(--titular);
+    letter-spacing: -0.02em;
+  }
+}
+
+.escalera {
+  position: relative;
+  margin-top: 40px;
+
+  & ol {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & li {
+    position: relative;
+    padding: 24px;
+    border-radius: 24px;
+    background: var(--fondo);
+
+    &.cielo { --fondo: var(--cielo); }
+    &.lila { --fondo: var(--lila); }
+    &.menta { --fondo: var(--menta); }
+    &.naranja { --fondo: var(--naranja); }
+
+    & h3 {
+      margin: 8px 0 10px;
+    }
+  }
+
+  & .gato {
+    left: auto;
+    right: 28px;
+    top: -84px;
+    bottom: auto;
+    width: 120px;
+    animation: none;
+  }
+}
+
+.fechas {
+  font-weight: 700;
+}
+
+/* Escalera: del primer puesto, a la izquierda, al actual, arriba a la derecha */
+@media (min-width: 901px) {
+  .escalera {
+    margin-top: -20px;
+
+    & ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: end;
+      gap: 0;
+      direction: rtl;
+    }
+
+    & li {
+      direction: ltr;
+      min-height: 200px;
+      border-radius: 24px 24px 0 0;
+
+      &:nth-child(3) { min-height: 270px; }
+      &:nth-child(2) { min-height: 340px; }
+      &:nth-child(1) { min-height: 410px; }
+    }
+
+    & .gato {
+      right: calc(12.5% - 75px);
+      top: -98px;
+      width: 150px;
+    }
+  }
+}
+
+.formacion {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+  padding: 28px 24px;
+  border-radius: 0 0 24px 24px;
+  background: var(--tinta);
+  color: var(--blanco);
+
+  & p {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 900px) {
+  .escalera {
+    margin-top: 110px;
+  }
+
+  .formacion {
+    margin-top: 12px;
+    border-radius: 24px;
+  }
+}
+
 /* ---------- Laboratorio ---------- */
 #lab {
   background: var(--lila);
