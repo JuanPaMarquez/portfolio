@@ -2,8 +2,7 @@ import Tarjeta from "./Tarjeta";
 import Tecnologia from "./Tecnologia";
 import useProjects from "./useProjects";
 
-/** Los hijos se muestran entre los proyectos y el laboratorio, que comparten filtros. */
-function Projects({ children }: { children?: React.ReactNode }) {
+function Projects() {
   const { apps, laboratorio, total, tecnologias, filtrado, alternar, limpiar } = useProjects();
 
   return (
@@ -27,8 +26,6 @@ function Projects({ children }: { children?: React.ReactNode }) {
           )
           : <p className="vacio">Con estos filtros solo hay experimentos. <a href="#lab">Míralos en el laboratorio</a></p>}
       </section>
-
-      {children}
 
       <section id="lab">
         <h2>Laboratorio</h2>

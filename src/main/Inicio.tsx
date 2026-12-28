@@ -11,9 +11,8 @@ function Inicio() {
       <Navegation />
       <main>
         <About />
-        <Projects>
-          <Experience />
-        </Projects>
+        <Experience />
+        <Projects />
         <Social />
       </main>
     </>

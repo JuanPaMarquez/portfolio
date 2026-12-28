@@ -1,12 +1,12 @@
 import { certificados, estudios, puestos } from "../../lib/experiencia";
-import Gato from "../personajes/Gato";
+import Pinguino from "../personajes/Pinguino";
 
 function Experience() {
   return (
     <section id="experience">
       <h2>Experiencia</h2>
       <div className="escalera">
-        <Gato />
+        <Pinguino feliz={false} />
         <ol reversed>
           {puestos.map(p => (
             <li key={p.inicio} className={p.color}>

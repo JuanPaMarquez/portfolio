@@ -37,7 +37,7 @@ function About() {
       </svg>
       <Gato />
       <svg className="colina" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#0d2a3f" d="M0 50c260 70 480 60 760 20s460-50 680 10v62H0Z" />
+        <path fill="#fff" d="M0 50c260 70 480 60 760 20s460-50 680 10v62H0Z" />
       </svg>
     </section>
   )

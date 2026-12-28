@@ -252,7 +252,6 @@ h2 {
 
 /* ---------- Proyectos ---------- */
 #projects {
-  padding-top: clamp(40px, 5vw, 72px);
   background: var(--tinta);
 
   & h2,
@@ -462,6 +461,7 @@ h2 {
 
 /* ---------- Experiencia ---------- */
 #experience {
+  padding-top: clamp(40px, 5vw, 72px);
   background: var(--blanco);
 
   & h2 {
@@ -502,13 +502,12 @@ h2 {
     }
   }
 
-  & .gato {
-    left: auto;
-    right: 28px;
-    top: -84px;
-    bottom: auto;
-    width: 120px;
-    animation: none;
+  & .pinguino {
+    position: absolute;
+    z-index: 1;
+    right: 24px;
+    bottom: calc(100% - 7px);
+    width: 104px;
   }
 }
 
@@ -519,7 +518,7 @@ h2 {
 /* Escalera: del primer puesto, a la izquierda, al actual, arriba a la derecha */
 @media (min-width: 901px) {
   .escalera {
-    margin-top: -20px;
+    margin-top: 10px;
 
     & ol {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -538,10 +537,9 @@ h2 {
       &:nth-child(1) { min-height: 410px; }
     }
 
-    & .gato {
-      right: calc(12.5% - 75px);
-      top: -98px;
-      width: 150px;
+    & .pinguino {
+      right: calc(12.5% - 65px);
+      width: 130px;
     }
   }
 }
@@ -562,7 +560,7 @@ h2 {
 
 @media (max-width: 900px) {
   .escalera {
-    margin-top: 110px;
+    margin-top: 132px;
   }
 
   .formacion {
