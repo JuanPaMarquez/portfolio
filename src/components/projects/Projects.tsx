@@ -1,54 +1,42 @@
+import Tarjeta from "./Tarjeta";
 import Tecnologia from "./Tecnologia";
 import useProjects from "./useProjects";
 
 function Projects() {
-  const { proyectos, tecnologias, filterProjects } = useProjects();
-  
+  const { apps, laboratorio, total, tecnologias, filtrado, alternar, limpiar } = useProjects();
+
   return (
     <>
       <section id="projects">
-        <div className="espacio"></div>
-        <h2>PROYECTOS:</h2>
-        <div className="tech-select">
-          {
-            tecnologias.map((icon, index) => {
-              return (
-                <Tecnologia key={index} filterProjects={filterProjects} element={icon[1]}>
-                  {icon[1]}
-                </Tecnologia>
-              )
-            })
-          }
+        <h2>Proyectos</h2>
+        <div className="filtros" role="group" aria-label="Filtrar por tecnología">
+          {tecnologias.map(t => (
+            <Tecnologia key={t.id} {...t} onToggle={alternar} />
+          ))}
         </div>
-        <div className="contenedor">
-          {
-            proyectos.map(proyecto => {
-              return (
-                <div className="proyect" key={proyecto.link}>
-                  <div className="img-info">
-                    <img src={proyecto.img} alt={proyecto.titulo} />
-                    <div className="info-project">
-                      <h3>{proyecto.titulo}</h3>
-                      <div className="tecnologias">
-                        {proyecto.info.map((icon, index) => {
-                          return (
-                            <div key={index}>
-                              {icon}
-                            </div>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="barra-botones">
-                    <a href={proyecto.github} className="github" target="_blank">GitHub</a>
-                    <a href={proyecto.link} className="project-tile" target="_blank">Ver Proyecto</a>
-                  </div>
-                </div>
-              )
-            })
-          }
-        </div>
+        <p className="resultado">
+          <span role="status">{total === 1 ? "1 proyecto" : `${total} proyectos`}</span>
+          {filtrado && <button type="button" onClick={limpiar}>Quitar filtros</button>}
+        </p>
+        {apps.length > 0
+          ? (
+            <div className={filtrado ? "apps filtrado" : "apps"}>
+              {apps.map(p => <Tarjeta key={p.link} proyecto={p} />)}
+            </div>
+          )
+          : <p className="vacio">Con estos filtros solo hay experimentos. <a href="#lab">Míralos en el laboratorio</a></p>}
+      </section>
+
+      <section id="lab">
+        <h2>Laboratorio</h2>
+        <p className="entrada">Ejercicios y experimentos con HTML, CSS y JavaScript, sin frameworks.</p>
+        {laboratorio.length > 0
+          ? (
+            <div className="experimentos">
+              {laboratorio.map(p => <Tarjeta key={p.link} proyecto={p} />)}
+            </div>
+          )
+          : <p className="vacio">Ningún experimento usa esa combinación. <button type="button" onClick={limpiar}>Quitar filtros</button></p>}
       </section>
     </>
   )

@@ -1,31 +1,49 @@
-import { useEffect, useState } from "react";
-import { proyectos as projects } from "../../lib/proyectos";
-import { tech } from "../../utils/techIcons"
+import { useState } from "react";
+import { flushSync } from "react-dom";
+import { proyectos } from "../../lib/proyectos";
+import type { TechKey } from "../../utils/techIcons";
 
+const usos = (id: TechKey) => proyectos.filter(p => p.info.includes(id)).length;
+
+// Las tecnologías más usadas van primero
+const tecnologias = [...new Set(proyectos.flatMap(p => p.info))].sort((a, b) => usos(b) - usos(a));
+
+const conTecnologias = (seleccion: TechKey[]) =>
+  proyectos.filter(p => seleccion.every(id => p.info.includes(id)));
+
+/** Anima el cambio de tarjetas donde el navegador lo permite. */
+function animar(cambio: () => void) {
+  const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (sinMovimiento || !("startViewTransition" in document)) {
+    cambio();
+    return;
+  }
+  // Si el navegador aborta la animación (p. ej. pestaña oculta), el cambio se aplica igual
+  document.startViewTransition(() => flushSync(cambio)).ready.catch(() => {});
+}
 
 export default function useProjects() {
-  const [proyectos, setProyects] = useState(projects);
-  const [tecnologias] = useState(Object.entries(tech));
-  const [techSelect, setTechSelect] = useState<Array<React.JSX.Element>>([]);
+  const [seleccion, setSeleccion] = useState<TechKey[]>([]);
 
-  const filterProjects = (tech: React.JSX.Element) => {
-    if (techSelect.includes(tech)) {
-      setTechSelect(techSelect.filter((el) => el !== tech));
-    } else {
-      setTechSelect([...techSelect, tech]);
-    }
-  }
+  const alternar = (id: TechKey) =>
+    animar(() => setSeleccion(prev => prev.includes(id) ? prev.filter(t => t !== id) : [...prev, id]));
 
-  useEffect(() => {
-    if (techSelect.length === 0) {
-      setProyects(projects);
-    } else {
-      setProyects(projects.filter(proyecto => {
-        return techSelect.every(tecnologia => proyecto.info.includes(tecnologia))
-      }))
-    }
+  const limpiar = () => animar(() => setSeleccion([]));
 
-  }, [techSelect]);
+  const visibles = conTecnologias(seleccion);
 
-  return { proyectos, tecnologias, filterProjects };
+  return {
+    apps: visibles.filter(p => p.tipo === "app"),
+    laboratorio: visibles.filter(p => p.tipo === "lab"),
+    total: visibles.length,
+    tecnologias: tecnologias.map(id => ({
+      id,
+      activa: seleccion.includes(id),
+      // Solo se puede sumar un filtro que deje algún proyecto a la vista
+      disponible: seleccion.includes(id) || conTecnologias([...seleccion, id]).length > 0,
+    })),
+    filtrado: seleccion.length > 0,
+    alternar,
+    limpiar,
+  };
 }

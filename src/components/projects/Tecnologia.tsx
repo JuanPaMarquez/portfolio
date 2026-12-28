@@ -1,22 +1,23 @@
-import { useState } from "react";
+import { nombresTech, tech, type TechKey } from "../../utils/techIcons";
 
 interface Props {
-  children: React.ReactNode;
-  filterProjects: (tech: React.JSX.Element) => void;
-  element: React.JSX.Element;
+  id: TechKey;
+  activa: boolean;
+  disponible: boolean;
+  onToggle: (tech: TechKey) => void;
 }
 
-export default function Tecnologia({ children, filterProjects, element }: Props ) {
-  const [isSelect, setIsSelect] = useState(false);
-
-  const handleClick = () => {
-    setIsSelect(!isSelect);
-    filterProjects(element);
-  }
-  
+export default function Tecnologia({ id, activa, disponible, onToggle }: Props) {
   return (
-    <div onClick={handleClick} className={isSelect ? "select" : ""}>
-      {children}
-    </div>
+    <button
+      type="button"
+      className="filtro"
+      aria-pressed={activa}
+      disabled={!disponible}
+      onClick={() => onToggle(id)}
+    >
+      <span className="icono" aria-hidden="true">{tech[id]}</span>
+      {nombresTech[id]}
+    </button>
   )
 }

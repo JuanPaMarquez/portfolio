@@ -1,16 +1,13 @@
 function Navegation() {
-  
   return (
-    <>
-      <nav id="navbar">
-        <h2>PORTFOLIO</h2>
-        <ul>
-          <li><a href="#welcome-section">ABOUT</a></li>
-          <li><a href="#projects">PROJECTS</a></li>
-          <li><a href="#contacts">CONTACTS</a></li>
-        </ul>
-      </nav>
-    </>
+    <nav id="navbar" aria-label="Principal">
+      <a className="marca" href="#welcome-section" aria-label="Juan Pablo Marquez, ir al inicio">JP</a>
+      <ul>
+        <li><a href="#projects">Proyectos</a></li>
+        <li><a href="#lab">Laboratorio</a></li>
+        <li><a href="#contacts">Contacto</a></li>
+      </ul>
+    </nav>
   )
 }
 

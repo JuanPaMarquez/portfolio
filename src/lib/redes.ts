@@ -10,13 +10,13 @@ interface Red {
 export const redes: Red[] = [
   {
     id: 1,
-    nombre: "Linkedin",
+    nombre: "LinkedIn",
     link: "https://www.linkedin.com/in/juanp-marquez",
     icon: redesIcon.linkedin
   },
   {
     id: 2,
-    nombre: "Github",
+    nombre: "GitHub",
     link: "https://github.com/JuanPaMarquez",
     icon: redesIcon.github
   },
